@@ -1,0 +1,13 @@
+{
+  "name": "8xlabs-plugins",
+  "owner": {
+    "name": "8xLabs.ai"
+  },
+  "plugins": [
+    {
+      "name": "gap-analyzer",
+      "source": "./",
+      "description": "PRD-to-Code Business Logic Gap & Edge Case Analyzer — analyzes PRDs against codebases, finds every business logic gap, generates exhaustive edge cases, and walks product owners through interactive decisions"
+    }
+  ]
+}

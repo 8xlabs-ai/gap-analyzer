@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Gap analysis outputs (generated per-project)
+.gap-analysis/
+
+# Node (if any tooling is added)
+node_modules/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local

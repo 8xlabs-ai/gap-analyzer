@@ -1,0 +1,8 @@
+{
+  "name": "gap-analyzer",
+  "description": "PRD-to-Code Business Logic Gap & Edge Case Analyzer — analyzes PRDs against codebases, finds every business logic gap, generates edge cases, and walks product owners through interactive decisions",
+  "version": "1.0.0",
+  "author": "8xLabs.ai",
+  "homepage": "https://github.com/8xlabs-ai/gap-analyzer",
+  "repository": "https://github.com/8xlabs-ai/gap-analyzer"
+}
