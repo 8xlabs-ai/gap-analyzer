@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "8xlabs-ai-plugins",
+  "version": "1.2.0",
+  "description": "AI-powered development plugins by 8xlabs-ai — deliver software 8x faster",
+  "owner": {
+    "name": "8xlabs-ai",
+    "email": "plugins@8xlabs.ai"
+  },
+  "plugins": [
+    {
+      "name": "gap-analyzer",
+      "source": "./",
+      "description": "PRD-to-Code Business Logic Gap & Edge Case Analyzer with FMEA, Formal Logic Consistency, BVA, Pareto, State Machine Testing, and Weighted Decision Matrix",
+      "category": "development",
+      "version": "1.2.0",
+      "author": {
+        "name": "8xlabs-ai"
+      }
+    }
+  ]
+}

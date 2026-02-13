@@ -1,7 +1,7 @@
 {
   "name": "gap-analyzer",
-  "description": "PRD-to-Code Business Logic Gap & Edge Case Analyzer — analyzes PRDs against codebases, finds every business logic gap, generates edge cases, and walks product owners through interactive decisions",
-  "version": "1.0.0",
+  "description": "PRD-to-Code Business Logic Gap & Edge Case Analyzer with FMEA, Formal Logic Consistency Check, Boundary Value Analysis, Pareto, State Machine Testing, and Weighted Decision Matrix — built for Product Owners who leave no edge case behind",
+  "version": "1.2.0",
   "author": {
     "name": "8xLabs.ai"
   },

@@ -1,52 +1,39 @@
-# 🔍 GAP Analyzer
+# 🔍 GAP Analyzer v1.2
 
-**Claude Code Plugin — PRD-to-Code Business Logic Gap & Edge Case Analyzer**
+**Claude Code Plugin — Scientific PRD-to-Code Business Logic Gap & Edge Case Analyzer**
 
-> Give it a PRD. It reads your code. It finds every gap. It walks you through every edge case — interactively.
+> Give it a PRD. It reads your code. It finds every gap. It quantifies every risk. It walks you through every edge case — scientifically.
 
-```
-PRD → Analysis → Code Scan → Gap Report → Edge Cases → Interactive Q&A → Implementation Specs
-```
+---
+
+## What's New in v1.2
+
+| Method | Phase | What It Does |
+|--------|-------|--------------|
+| 🔬 **Ambiguity Detection** | PRD | Scores every requirement for vague language (0-100 Clarity Index) |
+| 🧮 **Consistency Check** | PRD | Formal logic: detects contradictions, logic gaps, redundancies, rule dependency chains |
+| 📊 **MoSCoW + Kano** | PRD | Classifies features to calibrate downstream risk and edge case depth |
+| 🔗 **Traceability Matrix** | PRD | Assigns trace IDs used across ALL phases for end-to-end tracking |
+| ⚠️ **FMEA** | Gaps | Calculates Risk Priority Numbers (Severity × Occurrence × Detection) |
+| 🔀 **Dependency Graph** | Gaps | Finds critical path and optimal implementation order via topological sort |
+| 📈 **Pareto Analysis** | Gaps | Identifies the 20% of gaps causing 80% of risk |
+| 🎯 **Boundary Value Analysis** | Edges | Tests every input at 7 critical boundary points |
+| 🔄 **State Machine Testing** | Edges | Tests every transition, invalid transitions, and trap states |
+| ⚖️ **Weighted Decision Matrix** | Review | Multi-criteria scoring for complex tradeoff decisions |
+| 📋 **Quality Dashboard** | Review | Aggregates all metrics into a single readiness score |
 
 ---
 
 ## Installation
-
-### Method 1: Direct Install (Quickest)
-
-Inside Claude Code, run:
-
-```
-/plugin install gap-analyzer@8xlabs-ai/gap-analyzer
-```
-
-Or, if you haven't added the marketplace yet:
 
 ```
 /plugin marketplace add 8xlabs-ai/gap-analyzer
 /plugin install gap-analyzer
 ```
 
-### Method 2: Install from Marketplace UI
-
-```
-/plugin
-```
-
-Then go to the **Discover** tab, search for `gap-analyzer`, and press Enter to install.
-
-Choose your scope:
-- **User scope** (default) — available in all your projects
-- **Project scope** — shared with team via `.claude/settings.json`
-- **Local scope** — just you, just this project
-
-### Method 3: Test Locally During Development
-
-Clone and load directly:
-
+Or test locally:
 ```bash
 git clone https://github.com/8xlabs-ai/gap-analyzer.git
-cd your-project
 claude --plugin-dir /path/to/gap-analyzer
 ```
 
@@ -54,98 +41,54 @@ claude --plugin-dir /path/to/gap-analyzer
 
 ## Quick Start
 
-Once installed, open Claude Code in your project directory:
-
-```bash
-cd /path/to/your/project
-claude
-```
-
-Then run the full pipeline:
-
 ```
 /gap-analyzer:gap-analyze docs/prd.md
 ```
-
-That's it. The plugin runs all 5 phases and starts the interactive session.
 
 ---
 
 ## Commands
 
-All commands are namespaced under `gap-analyzer:`. If there are no name conflicts, you can drop the prefix.
-
 | Command | Phase | Description |
 |---------|-------|-------------|
-| `/gap-analyzer:gap-analyze <prd>` | All | Full pipeline — runs all 5 phases |
-| `/gap-analyzer:gap-analyze-prd <prd>` | 1 | Deep PRD analysis & structuring |
-| `/gap-analyzer:gap-analyze-code [path]` | 2 | Codebase analysis (Serena MCP or fallback) |
-| `/gap-analyzer:gap-analyze-gaps` | 3 | Business logic gap identification |
-| `/gap-analyzer:gap-analyze-edges` | 4 | Edge case generation (10 dimensions) |
-| `/gap-analyzer:gap-analyze-review` | 5 | Interactive decision session |
-
-### Review Session Sub-commands
-
-```
-/gap-analyzer:gap-analyze-review            # Start from beginning
-/gap-analyzer:gap-analyze-review resume     # Resume from where you left off
-/gap-analyzer:gap-analyze-review skip-to EC-03-012   # Jump to specific case
-/gap-analyzer:gap-analyze-review summary    # Show progress only
-/gap-analyzer:gap-analyze-review export     # Regenerate specs from decisions
-```
-
-### Interactive Session Controls
-
-| Key | Action |
-|-----|--------|
-| `1-4` | Select a suggested behavior |
-| `5` | Write your own custom answer |
-| `s` | Skip (come back later with `resume`) |
-| `b` | Go back to previous edge case |
-| `q` | Quit and save progress |
-| `n` | Add a note without deciding |
+| `/gap-analyzer:gap-analyze <prd>` | All | Full pipeline |
+| `/gap-analyzer:gap-analyze-prd <prd>` | 1 | PRD + Ambiguity + MoSCoW/Kano + RTM |
+| `/gap-analyzer:gap-analyze-code [path]` | 2 | Code scan + complexity + state machines |
+| `/gap-analyzer:gap-analyze-gaps` | 3 | Gaps + FMEA + Dependencies + Pareto |
+| `/gap-analyzer:gap-analyze-edges` | 4 | BVA + State Machine Testing + Heuristics |
+| `/gap-analyzer:gap-analyze-review` | 5 | Interactive Q&A + Decision Matrix + Dashboard |
 
 ---
 
-## How It Works
-
-### Phase 1: PRD Deep Analysis
-Reads your PRD and extracts actors, entities, epics, features, business rules, workflows, and implicit requirements.
-
-### Phase 2: Codebase Analysis
-Scans your code using **Serena MCP** (if available) or file-based analysis to map entities, business logic, endpoints, and permissions.
-
-### Phase 3: Gap Analysis
-Cross-references PRD vs code. Classifies each feature as ✅ Implemented, ⚠️ Partial, ❌ Missing, or 🔴 Conflicting.
-
-### Phase 4: Edge Case Generation
-For each gap, generates edge cases across **10 dimensions**: Boundary, State, Permission, Workflow, Data Integrity, Integration, Rule Conflicts, User Behavior, Temporal, and Scale.
-
-### Phase 5: Interactive Review
-Presents each edge case as:
+## How Methods Connect
 
 ```
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-📋 Edge Case EC-02-007                      [23 of 89]
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-❓ SCENARIO:
-   If a manager assigns an employee to a shift that overlaps
-   with an existing approved shift, what should the system do?
-
-💡 SUGGESTED BEHAVIORS:
-
-   [1] → Block the assignment entirely with an error
-         ↳ Safest, but inflexible for urgent coverage
-
-   [2] → Show a warning but allow override with a reason
-         ↳ Balanced — audit trail + flexibility
-
-   [3] → Auto-detect and offer to swap/split the shifts
-         ↳ Best UX but complex, higher dev cost
-
-   [5] → ✏️  Write your own answer
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Phase 1 (PRD)                    Phase 3 (Gaps)               Phase 4 (Edges)
+┌─────────────────┐              ┌─────────────────┐           ┌─────────────────┐
+│ Ambiguity Index ─┼──────────→──┤ FMEA Occurrence │           │                 │
+│ (Clarity 0-100) │              │ (O score input) │           │                 │
+├─────────────────┤              ├─────────────────┤           │                 │
+│ Consistency     ─┼──→ CONTRA ──┤ Auto-CONFLICTING├──→ RPN ──┤ Edge Case Depth │
+│ (Formal Logic)  ─┼──→ LGAP ───┤ Auto-MISSING    │    │      │ + [RULE] seeds  │
+│                 ─┼──→ O adj ──┤ FMEA Occurrence │    │      │                 │
+├─────────────────┤              ├─────────────────┤    │      │                 │
+│ MoSCoW + Kano  ─┼──────────→──┤ FMEA Severity   ├──→ │  ──┤ Exhaustive →    │
+│ (classification) │              │ (S score input) │    │      │  Minimal        │
+├─────────────────┤              ├─────────────────┤    │      │  Minimal)       │
+│ Input Inventory ─┼─────────────┼─────────────────┼────┼──→───┤ BVA 7/5/3-point │
+│ (all inputs)    │              │                 │    │      │                 │
+├─────────────────┤              ├─────────────────┤    │      ├─────────────────┤
+│ State Machines  ─┼─────────────┼─────────────────┼────┼──→───┤ SM N-Switch     │
+│ (workflows)     │              │                 │    │      │ Testing         │
+├─────────────────┤              ├─────────────────┤    │      └────────┬────────┘
+│ RTM Trace IDs  ─┼──→ used ────┤ Gap Dependencies├──→ │               │
+│ (traceability)  │   everywhere │ → Critical Path │    │               │
+└─────────────────┘              │ → Topo Sort     │    │               │
+                                 ├─────────────────┤    │      Phase 5 (Review)
+                                 │ Pareto Analysis ├────┘      ┌─────────────────┐
+                                 │ (vital 20%)     ├──────→────┤ Decision Matrix │
+                                 └─────────────────┘           │ Quality Dashboard│
+                                                               └─────────────────┘
 ```
 
 ---
@@ -153,69 +96,34 @@ Presents each edge case as:
 ## Output Structure
 
 ```
-your-project/
-└── .gap-analysis/
-    ├── 01-prd-summary.md            # Structured PRD breakdown
-    ├── 02-code-analysis.md          # Codebase entity & logic map
-    ├── 03-business-gaps.md          # Full gap inventory
-    ├── 04-edge-cases/
-    │   ├── INDEX.md                 # Master tracker with status
-    │   ├── EPIC-01-edge-cases.md
-    │   ├── EPIC-02-edge-cases.md
-    │   └── ...
-    ├── 05-decisions-summary.md      # All PO decisions compiled
-    └── 06-implementation-specs.md   # Dev-ready specifications ← key deliverable
+.gap-analysis/
+├── 01-prd-summary.md              # PRD + Input Inventory
+├── 01a-ambiguity-report.md         # Clarity scores (0-100) per requirement
+├── 01b-feature-classification.md   # MoSCoW + Kano per feature
+├── 01c-traceability-matrix.md      # RTM with trace IDs
+├── 01d-consistency-check.md       # Formal logic: contradictions, logic gaps, rule deps
+├── 02-code-analysis.md            # Code map + complexity + state machines
+├── 03-business-gaps.md            # Gap inventory with dependencies
+├── 03a-fmea-analysis.md           # S × O × D = RPN per gap
+├── 03b-dependency-graph.md        # DAG + critical path + topo sort
+├── 03c-pareto-analysis.md         # Vital few (20% → 80% risk)
+├── 04-edge-cases/
+│   ├── INDEX.md                   # Master tracker
+│   └── EPIC-XX-edge-cases.md      # BVA + SM + Heuristic per epic
+├── 05-decisions-summary.md        # PO decisions
+├── 06-implementation-specs.md     # Dev-ready specs
+└── 07-quality-dashboard.md        # Readiness score (0-100)
 ```
 
 ---
 
-## Plugin Structure
+## Companion Tools
 
-```
-gap-analyzer/
-├── .claude-plugin/
-│   ├── plugin.json            # Plugin manifest (metadata)
-│   └── marketplace.json       # Marketplace catalog
-├── commands/                  # Slash commands (at root, NOT inside .claude-plugin/)
-│   └── gap-analyze.md         # Full pipeline orchestrator (all 5 phases)
-├── README.md
-├── LICENSE
-└── CHANGELOG.md
-```
-
-> ⚠️ **Important**: `commands/` must be at the repo root level, not inside `.claude-plugin/`. Only `plugin.json` goes inside `.claude-plugin/`.
-
----
-
-## Recommended Companion Tools
-
-### Serena MCP (Deep Code Analysis)
-Enables structural code understanding — symbol search, reference tracing, entity analysis.
-
-### Beads (Context Management)
-Checkpoints context between phases, essential for large codebases.
-
----
-
-## Managing the Plugin
-
-```bash
-# Disable without uninstalling
-/plugin disable gap-analyzer
-
-# Re-enable
-/plugin enable gap-analyzer
-
-# Uninstall
-/plugin uninstall gap-analyzer
-
-# Update (after repo changes)
-/plugin marketplace update
-/plugin install gap-analyzer
-```
+- **Serena MCP** — Deep code analysis (symbol search, reference tracing)
+- **Beads** — Context checkpointing between phases
 
 ---
 
 ## License
 
-MIT — [8xLabs.ai](https://8xlabs.ai)
+MIT — [8xlabs-ai](https://8xlabs.ai)
